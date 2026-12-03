@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Category Management</title>
+</head>
+<body>
+    <h2>Add New Category</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Category Name" required>
+        <button type="submit">Add Category</button>
+    </form>
+
+    <hr>
+
+    <h3>All Categories</h3>
+    <ul>
+        {% for cat in categories %}
+            <li>{{ cat.name }}</li>
+        {% empty %}
+            <li>No categories added yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
